@@ -147,6 +147,12 @@ test("TimeoutError accepts custom message", (t) => {
   t.is(error.message, "custom");
 });
 
+test("TimeoutError retains the native Error cause option", (t) => {
+  const cause = new Error("underlying failure");
+  const error = new TimeoutError("custom", { cause });
+  t.is(error.cause, cause);
+});
+
 test("TimeoutError is an instance of Error", (t) => {
   const error = new TimeoutError();
   t.true(error instanceof Error);
