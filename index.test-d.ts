@@ -12,6 +12,7 @@ expectType<void>(timer.clear());
 const error = new TimeoutError();
 expectType<TimeoutError>(error);
 expectType<"TimeoutError">(error.name);
+expectType<TimeoutError>(new TimeoutError("custom", { cause: error }));
 
 expectError(abortTimer());
 expectError(abortTimer("string"));

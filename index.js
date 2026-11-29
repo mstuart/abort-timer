@@ -1,8 +1,8 @@
 const maximumTimeout = 2_147_483_647;
 
 export class TimeoutError extends Error {
-  constructor(message) {
-    super(message ?? "The operation was aborted due to timeout");
+  constructor(message, options) {
+    super(message ?? "The operation was aborted due to timeout", options);
     this.name = "TimeoutError";
   }
 }
