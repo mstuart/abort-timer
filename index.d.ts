@@ -13,6 +13,7 @@ export interface AbortTimer {
 
   /**
 	Reset the timer. Optionally provide a new duration in milliseconds.
+	A cleared timer can be restarted, but an aborted signal cannot be reused.
 
 	@param milliseconds - New timeout duration. Defaults to the most recently configured duration.
 	*/
