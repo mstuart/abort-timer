@@ -81,6 +81,22 @@ test("clear prevents abort", async (t) => {
   t.false(timer.signal.aborted);
 });
 
+test("reset restarts a cleared timer without replacing its signal", async (t) => {
+  const timer = abortTimer(20);
+  const { signal } = timer;
+  timer.clear();
+  timer.reset();
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  t.is(timer.signal, signal);
+  t.true(signal.aborted);
+  const { reason } = signal;
+  timer.reset();
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  t.true(signal.aborted);
+  t.is(signal.reason, reason);
+  timer.clear();
+});
+
 test("reset extends the deadline", async (t) => {
   const timer = abortTimer(50);
   timer.reset(200);
