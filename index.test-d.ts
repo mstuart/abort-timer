@@ -1,5 +1,6 @@
 import { expectError, expectType } from "tsd";
-import abortTimer, { type AbortTimer, TimeoutError } from "./index.js";
+import type { AbortTimer } from "./index.js";
+import abortTimer, { TimeoutError } from "./index.js";
 
 const timer = abortTimer(1000);
 

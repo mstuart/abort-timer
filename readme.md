@@ -1,19 +1,51 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="abort-timer — Create an AbortSignal that aborts after a timeout, with reset and clear" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="abort-timer — Create an AbortSignal that aborts after a timeout, with reset and clear"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Create an AbortSignal that aborts after a timeout, with reset and clear</strong></p>
+<p align="center">
+  <strong
+    >Create an AbortSignal that aborts after a timeout, with reset and
+    clear</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/abort-timer/actions/workflows/main.yml"><img src="https://github.com/mstuart/abort-timer/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/abort-timer"><img src="https://img.shields.io/npm/v/abort-timer?label=npm" alt="npm"></a>
-  <a href="https://deepwiki.com/mstuart/abort-timer"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/abort-timer"><img src="https://socket.dev/api/badge/npm/package/abort-timer" alt="Socket"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
+  <a href="https://github.com/mstuart/abort-timer/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/abort-timer/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/abort-timer"
+    ><img src="https://img.shields.io/npm/v/abort-timer?label=npm" alt="npm"></a
+  >
+  <a href="https://deepwiki.com/mstuart/abort-timer"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/abort-timer"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/abort-timer"
+      alt="Socket"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,20 +55,20 @@ npm install abort-timer
 ## Usage
 
 ```js
-import abortTimer from 'abort-timer';
+import abortTimer from "abort-timer";
 
-const {signal, clear} = abortTimer(5000);
+const { signal, clear } = abortTimer(5000);
 
-const response = await fetch('https://example.com', {signal});
+const response = await fetch("https://example.com", { signal });
 clear();
 ```
 
 ### Reset the timer
 
 ```js
-import abortTimer from 'abort-timer';
+import abortTimer from "abort-timer";
 
-const {signal, reset} = abortTimer(5000);
+const { signal, reset } = abortTimer(5000);
 
 // Extend the deadline by another 5 seconds
 reset();
@@ -48,11 +80,11 @@ reset(10_000);
 ### Using `Symbol.dispose`
 
 ```js
-import abortTimer from 'abort-timer';
+import abortTimer from "abort-timer";
 
 {
-	using timer = abortTimer(5000);
-	await fetch('https://example.com', {signal: timer.signal});
+  using timer = abortTimer(5000);
+  await fetch("https://example.com", { signal: timer.signal });
 }
 // Timer is automatically cleared when leaving the block
 ```
