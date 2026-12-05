@@ -81,6 +81,8 @@ The abort signal. Pass this to any API that accepts an `AbortSignal`.
 
 Reset the timer. Optionally provide a new duration in milliseconds. Defaults to the most recently configured duration. The same duration limits apply as when creating the timer.
 
+You can restart a cleared timer with `reset()`. Once the signal is aborted, however, it stays aborted; create a new timer for another operation.
+
 #### clear()
 
 Clear the timer without aborting the signal.
