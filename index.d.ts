@@ -28,6 +28,7 @@ export interface AbortTimer {
 
 /**
 Create an AbortSignal that aborts after a timeout, with reset and clear.
+In Node.js, the timeout does not keep the process running by itself.
 
 @param milliseconds - A positive finite timeout duration, at most 2147483647 milliseconds.
 @returns An object with the abort signal, reset, and clear functions.
