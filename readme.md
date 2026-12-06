@@ -95,6 +95,9 @@ import abortTimer from "abort-timer";
 
 Returns an object with `signal`, `reset`, `clear`, and `Symbol.dispose`.
 
+In Node.js, the underlying timeout is unreferenced both initially and after
+`reset()`, so an active timer alone does not keep the process running.
+
 #### milliseconds
 
 Type: `number`
