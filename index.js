@@ -25,9 +25,11 @@ export default function abortTimer(milliseconds) {
 
   const controller = new AbortController();
   let timeoutMs = milliseconds;
+  let timeoutId;
 
   const startTimeout = (ms) => {
     const id = setTimeout(() => {
+      timeoutId = undefined;
       controller.abort(new TimeoutError());
     }, ms);
 
@@ -38,10 +40,13 @@ export default function abortTimer(milliseconds) {
     return id;
   };
 
-  let timeoutId = startTimeout(timeoutMs);
+  timeoutId = startTimeout(timeoutMs);
 
   const clear = () => {
-    clearTimeout(timeoutId);
+    if (timeoutId !== undefined) {
+      clearTimeout(timeoutId);
+      timeoutId = undefined;
+    }
   };
 
   const reset = (ms) => {
