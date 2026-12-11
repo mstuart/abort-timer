@@ -3,8 +3,40 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import test from "ava";
+import abortTimer from "./index.js";
 
 const execute = promisify(execFile);
+
+test.serial("clearing an inactive timer leaves a reused handle alone", (t) => {
+  const { setTimeout, clearTimeout } = globalThis;
+  let callback;
+  globalThis.setTimeout = (run) => {
+    callback = run;
+    return 7;
+  };
+  globalThis.clearTimeout = () => {
+    callback = undefined;
+  };
+
+  try {
+    const cleared = abortTimer(100);
+    cleared.clear();
+    const active = abortTimer(100);
+    cleared.clear();
+    const fire = callback;
+    callback = undefined;
+    fire?.();
+    t.true(active.signal.aborted);
+
+    const next = abortTimer(100);
+    active[Symbol.dispose]();
+    callback?.();
+    t.true(next.signal.aborted);
+  } finally {
+    globalThis.setTimeout = setTimeout;
+    globalThis.clearTimeout = clearTimeout;
+  }
+});
 
 test("active initial and reset timers do not keep a Node process alive", async (t) => {
   const fixture = fileURLToPath(
