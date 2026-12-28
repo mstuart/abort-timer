@@ -38,6 +38,35 @@ test.serial("clearing an inactive timer leaves a reused handle alone", (t) => {
   }
 });
 
+test.serial("reset after abort does not schedule another timer", (t) => {
+  const { setTimeout, clearTimeout } = globalThis;
+  let callback;
+  let scheduled = 0;
+  globalThis.setTimeout = (run) => {
+    scheduled += 1;
+    callback = run;
+    return 8;
+  };
+  globalThis.clearTimeout = () => undefined;
+
+  try {
+    const timer = abortTimer(100);
+    t.is(scheduled, 1);
+    const fire = callback;
+    callback = undefined;
+    fire();
+    t.true(timer.signal.aborted);
+
+    timer.reset();
+    t.is(scheduled, 1);
+    t.throws(() => timer.reset(0), { instanceOf: TypeError });
+    t.is(scheduled, 1);
+  } finally {
+    globalThis.setTimeout = setTimeout;
+    globalThis.clearTimeout = clearTimeout;
+  }
+});
+
 test("active initial and reset timers do not keep a Node process alive", async (t) => {
   const fixture = fileURLToPath(
     new URL("./fixtures/unref.js", import.meta.url)

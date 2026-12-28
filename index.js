@@ -53,6 +53,9 @@ export default function abortTimer(milliseconds) {
     if (ms !== undefined) {
       validateMilliseconds(ms);
     }
+    if (controller.signal.aborted) {
+      return;
+    }
     clear();
     if (ms !== undefined) {
       timeoutMs = ms;
