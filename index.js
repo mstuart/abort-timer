@@ -58,7 +58,9 @@ export default function abortTimer(milliseconds) {
       timeoutMs = ms;
     }
 
-    timeoutId = startTimeout(timeoutMs);
+    if (!controller.signal.aborted) {
+      timeoutId = startTimeout(timeoutMs);
+    }
   };
 
   return {

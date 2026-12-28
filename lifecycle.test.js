@@ -46,3 +46,32 @@ test("active initial and reset timers do not keep a Node process alive", async (
     execute(process.execPath, [fixture], { timeout: 5000 })
   );
 });
+
+test.serial(
+  "reset does not allocate another timeout after the signal aborts",
+  (t) => {
+    const { setTimeout } = globalThis;
+    let callback;
+    let scheduled = 0;
+    globalThis.setTimeout = (run) => {
+      callback = run;
+      scheduled += 1;
+      return 7;
+    };
+
+    try {
+      const timer = abortTimer(100);
+      callback();
+      const { reason } = timer.signal;
+      timer.reset();
+      timer.reset(200);
+
+      t.true(timer.signal.aborted);
+      t.is(timer.signal.reason, reason);
+      t.is(scheduled, 1);
+      t.throws(() => timer.reset(0), { instanceOf: TypeError });
+    } finally {
+      globalThis.setTimeout = setTimeout;
+    }
+  }
+);
